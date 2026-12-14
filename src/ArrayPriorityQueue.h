@@ -15,6 +15,10 @@ public:
     Alert peek();
     Alert remove();
     int getSize();
+    void clear()
+{
+    size=0;
+}
 };
 
 #endif

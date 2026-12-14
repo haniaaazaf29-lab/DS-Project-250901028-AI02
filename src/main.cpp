@@ -3,6 +3,7 @@
 #include "LinkedList.h"
 #include "AVLTree.h"
 #include "Dataset.h"
+#include "../benchmarks/Benchmark.h"
 
 using namespace std;
 
@@ -85,14 +86,21 @@ int main()
     cout<<"1. Array Priority Queue"<<endl;
     cout<<"2. Sorted Linked List"<<endl;
     cout<<"3. AVL Tree"<<endl;
+    cout<<"4. Run Performance Benchmark"<<endl;
     cout<<"Select data structure: ";
     cin>>choice;
 
-    if(choice<1 || choice>3)
-    {
-        cout<<"Invalid choice"<<endl;
-        return 0;
-    }
+if(choice==4)
+{
+    runBenchmark();
+    return 0;
+}
+
+if(choice<1 || choice>3)
+{
+    cout<<"Invalid choice"<<endl;
+    return 0;
+}
 
     cout<<endl;
     cout<<"1. Load Sample Dataset"<<endl;
