@@ -10,7 +10,7 @@ AVLTree::AVLTree()
 int AVLTree::height(AVLNode* p)
 {
     if(p==NULL)
-        return -1;
+        return 0;
 
     return p->height;
 }
@@ -68,7 +68,7 @@ AVLNode* AVLTree::balance(AVLNode* p)
 
     int b=balanceFactor(p);
 
-    // Left side is heavier
+    // Left heavy
     if(b>1)
     {
         if(balanceFactor(p->left)<0)
@@ -77,7 +77,7 @@ AVLNode* AVLTree::balance(AVLNode* p)
         return rightRotate(p);
     }
 
-    // Right side is heavier
+    // Right heavy
     if(b<-1)
     {
         if(balanceFactor(p->right)>0)
@@ -126,7 +126,7 @@ Alert AVLTree::peek()
     return temp->data;
 }
 
-// Delete rightmost node
+// Delete highest priority node
 AVLNode* AVLTree::deleteNode(AVLNode* p)
 {
     if(p->right==NULL)
@@ -141,7 +141,7 @@ AVLNode* AVLTree::deleteNode(AVLNode* p)
     return balance(p);
 }
 
-// Remove highest priority alert
+// Remove an alert
 Alert AVLTree::remove()
 {
     if(root==NULL)
@@ -155,7 +155,7 @@ Alert AVLTree::remove()
     return a;
 }
 
-// Return total alerts
+// Return number of alerts
 int AVLTree::getSize()
 {
     return size;

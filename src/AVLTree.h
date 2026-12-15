@@ -15,7 +15,7 @@ struct AVLNode
         data=a;
         left=NULL;
         right=NULL;
-        height=0;
+        height=1;
     }
 };
 
