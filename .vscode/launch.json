@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run AstroSignal",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "./AstroSignal.exe",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Compile AstroSignal"
+        }
+    ]
+}
